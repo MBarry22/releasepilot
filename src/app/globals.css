@@ -1,0 +1,156 @@
+@import "tailwindcss";
+
+/* ReleasePilot design tokens — dark-first command center */
+:root {
+  --rp-bg: #070a0f;
+  --rp-bg-subtle: #0c1018;
+  --rp-surface: #0f141c;
+  --rp-surface-elevated: #151c28;
+  --rp-surface-highlight: #1a2332;
+  --rp-border: #273549;
+  --rp-border-muted: #1e2838;
+  --rp-text: #f1f5f9;
+  --rp-text-secondary: #94a3b8;
+  --rp-muted: #64748b;
+  --rp-info: #22d3ee;
+  --rp-info-muted: rgba(34, 211, 238, 0.12);
+  --rp-success: #34d399;
+  --rp-success-muted: rgba(52, 211, 153, 0.12);
+  --rp-warning: #fbbf24;
+  --rp-warning-muted: rgba(251, 191, 36, 0.12);
+  --rp-danger: #f87171;
+  --rp-danger-muted: rgba(248, 113, 113, 0.12);
+  --rp-critical: #ef4444;
+  --rp-accent: #818cf8;
+  --rp-accent-muted: rgba(129, 140, 248, 0.15);
+  --rp-focus: #38bdf8;
+  --rp-glow-info: rgba(34, 211, 238, 0.35);
+  --rp-glow-warn: rgba(251, 191, 36, 0.4);
+}
+
+@theme inline {
+  --color-rp-bg: var(--rp-bg);
+  --color-rp-bg-subtle: var(--rp-bg-subtle);
+  --color-rp-surface: var(--rp-surface);
+  --color-rp-surface-elevated: var(--rp-surface-elevated);
+  --color-rp-surface-highlight: var(--rp-surface-highlight);
+  --color-rp-border: var(--rp-border);
+  --color-rp-border-muted: var(--rp-border-muted);
+  --color-rp-text: var(--rp-text);
+  --color-rp-text-secondary: var(--rp-text-secondary);
+  --color-rp-muted: var(--rp-muted);
+  --color-rp-info: var(--rp-info);
+  --color-rp-success: var(--rp-success);
+  --color-rp-warning: var(--rp-warning);
+  --color-rp-danger: var(--rp-danger);
+  --color-rp-critical: var(--rp-critical);
+  --color-rp-accent: var(--rp-accent);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@layer base {
+  body {
+    background: var(--rp-bg);
+    color: var(--rp-text);
+    font-family: var(--font-geist-sans), system-ui, sans-serif;
+  }
+
+  ::selection {
+    background: var(--rp-accent-muted);
+    color: var(--rp-text);
+  }
+}
+
+@layer components {
+  .rp-card {
+    @apply rounded-xl border border-rp-border bg-rp-surface-elevated shadow-[0_1px_0_0_rgba(255,255,255,0.04)_inset];
+  }
+
+  .rp-card-interactive {
+    @apply rounded-xl border border-rp-border bg-rp-surface-elevated shadow-[0_1px_0_0_rgba(255,255,255,0.04)_inset];
+    @apply transition duration-200 hover:border-cyan-500/20 hover:bg-rp-surface-highlight;
+  }
+
+  .rp-section-label {
+    @apply text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-rp-text-secondary;
+  }
+
+  /* Buttons — base utilities duplicated per variant (Tailwind v4 @apply rules) */
+  .rp-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition duration-200;
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/80 focus-visible:ring-offset-2 focus-visible:ring-offset-[#070a0f];
+    @apply disabled:pointer-events-none disabled:opacity-45;
+    @apply bg-cyan-500/90 text-slate-950 shadow-[0_0_20px_-4px_var(--rp-glow-info)] hover:bg-cyan-400;
+  }
+
+  .rp-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition duration-200;
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/80 focus-visible:ring-offset-2 focus-visible:ring-offset-[#070a0f];
+    @apply disabled:pointer-events-none disabled:opacity-45;
+    @apply border border-rp-border bg-rp-surface-elevated text-rp-text hover:border-cyan-500/40 hover:bg-rp-surface-highlight;
+  }
+
+  .rp-btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition duration-200;
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/80 focus-visible:ring-offset-2 focus-visible:ring-offset-[#070a0f];
+    @apply disabled:pointer-events-none disabled:opacity-45;
+    @apply text-rp-text-secondary hover:bg-rp-surface-highlight hover:text-rp-text;
+  }
+
+  .rp-btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition duration-200;
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/80 focus-visible:ring-offset-2 focus-visible:ring-offset-[#070a0f];
+    @apply disabled:pointer-events-none disabled:opacity-45;
+    @apply border border-red-500/40 bg-red-950/50 text-red-100 hover:border-red-400/60 hover:bg-red-950/80;
+  }
+
+  .rp-btn-accent {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition duration-200;
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/80 focus-visible:ring-offset-2 focus-visible:ring-offset-[#070a0f];
+    @apply disabled:pointer-events-none disabled:opacity-45;
+    @apply bg-indigo-500/90 text-white shadow-[0_0_24px_-6px_rgba(129,140,248,0.5)] hover:bg-indigo-400;
+  }
+
+  .rp-btn-warning {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition duration-200;
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/80 focus-visible:ring-offset-2 focus-visible:ring-offset-[#070a0f];
+    @apply disabled:pointer-events-none disabled:opacity-45;
+    @apply bg-amber-500/20 text-amber-200 ring-1 ring-amber-500/35 hover:bg-amber-500/30;
+  }
+
+  /* Risk meter fill animation */
+  .rp-meter-fill {
+    transition: width 0.6s cubic-bezier(0.33, 1, 0.68, 1);
+  }
+
+  /* Active deployment node */
+  .rp-pulse-ring {
+    animation: rp-pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes rp-pulse {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 var(--rp-glow-info);
+    }
+    50% {
+      box-shadow: 0 0 0 6px transparent;
+    }
+  }
+
+  @keyframes rp-fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .rp-timeline-row {
+    animation: rp-fade-in 0.35s ease-out both;
+  }
+}
